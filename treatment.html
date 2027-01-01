@@ -1094,28 +1094,28 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="125000" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">빼빼환</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="125000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="237500" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="350000" onclick="btnChange(this,event)">3개월</button></div></div>
+    <div><div class="item-name">빼빼환</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="125000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="237500" data-disc="+10%할인" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="350000" data-disc="+10%할인|+10%할인" onclick="btnChange(this,event)">3개월</button></div></div>
     <div class="item-count">1개월</div>
     <div class="item-price">125,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="150000" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">빼빼농축환 1 (1일 3회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="285000" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="420000" onclick="btnChange(this,event)">3개월</button></div></div>
+    <div><div class="item-name">빼빼농축환 1 (1일 3회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="285000" data-disc="+10%할인" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="420000" data-disc="+10%할인|+10%할인" onclick="btnChange(this,event)">3개월</button></div></div>
     <div class="item-count">1개월</div>
     <div class="item-price">150,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="200000" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">빼빼농축환 2 (1일 2-3회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="200000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="380000" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="560000" onclick="btnChange(this,event)">3개월</button></div></div>
+    <div><div class="item-name">빼빼농축환 2 (1일 2-3회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="200000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="380000" data-disc="+10%할인" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="560000" data-disc="+10%할인|+10%할인" onclick="btnChange(this,event)">3개월</button></div></div>
     <div class="item-count">1개월</div>
     <div class="item-price">200,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="170000" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">빼빼농축환 3 (1일 2회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="170000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="323000" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="476000" onclick="btnChange(this,event)">3개월</button></div></div>
+    <div><div class="item-name">빼빼농축환 3 (1일 2회)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="170000" onclick="btnChange(this,event)">1개월</button><button type="button" class="opt-btn" data-v="323000" data-disc="+10%할인" onclick="btnChange(this,event)">2개월</button><button type="button" class="opt-btn" data-v="476000" data-disc="+10%할인|+10%할인" onclick="btnChange(this,event)">3개월</button></div></div>
     <div class="item-count">1개월</div>
     <div class="item-price">170,000</div>
     <div class="item-note"></div>
@@ -1258,7 +1258,11 @@ function setBtn(btn){
   var note=el.querySelector('.item-note');
   note.textContent=btn.getAttribute('data-note')||'';
   var d=btn.getAttribute('data-disc');
-  if(d){var disc=document.createElement('span');disc.className='item-disc';disc.textContent=d;note.insertBefore(disc,note.firstChild);}
+  /* data-disc에 '|'로 구분하면 뱃지를 여러 개 표시 */
+  var ds=d?d.split('|'):[];var txt=note.firstChild;
+  for(var k=0;k<ds.length;k++){
+    var disc=document.createElement('span');disc.className='item-disc';disc.textContent=ds[k];note.insertBefore(disc,txt);
+  }
 }
 function btnChange(btn,e){
   if(e)e.stopPropagation();
@@ -1328,6 +1332,7 @@ var STORE_KEY='bbaebbae_menu_v1';
 function getAll(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'[]');}catch(e){return[];}}
 function setAll(a){try{localStorage.setItem(STORE_KEY,JSON.stringify(a));}catch(e){showToast('저장 실패');}}
 
+function getDiscText(el){var t=[];var ds=el.querySelectorAll('.item-disc');for(var i=0;i<ds.length;i++)t.push(ds[i].textContent);return t.join(' ');}
 function getItemLabel(el){var n=el.querySelector('.item-name');return n&&n.firstChild?n.firstChild.textContent:'';}
 function getItemSec(el){var w=el.closest('.sec-wrap');var t=w?w.querySelector('.sec-title-text'):null;return t?t.textContent:'';}
 /* 저장된 항목을 현재 메뉴에서 찾아 선택. 가격이 일치하는 항목만 복원 */
@@ -1540,7 +1545,7 @@ function doPrint(type){
       if(el.closest('.teal-sec')){defBg='#ccfbf1';defCol='#0d9488';}
       else if(el.closest('.violet-sec')){defBg='#ede9fe';defCol='#6d28d9';}
       else if(el.closest('.amber-sec')){defBg='#fef3c7';defCol='#d97706';}
-      return baseName+' <span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;vertical-align:middle;background:'+defBg+';color:'+defCol+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'+discEl.textContent+'</span>';
+      return baseName+' <span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;vertical-align:middle;background:'+defBg+';color:'+defCol+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'+getDiscText(el)+'</span>';
     })(el);
     rows+='<tr>'
       +'<td style="padding:6px 10px;border-bottom:1px solid #e0eaf4;font-size:13px;font-weight:600;color:#0d1f3c;font-family:sans-serif;">'+nm2+'</td>'
@@ -1581,7 +1586,7 @@ function doPrint(type){
         if(el.closest('.teal-sec')){defBg='#ccfbf1';defCol='#0d9488';}
         else if(el.closest('.violet-sec')){defBg='#ede9fe';defCol='#6d28d9';}
         else if(el.closest('.amber-sec')){defBg='#fef3c7';defCol='#d97706';}
-        return baseName+' <span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;vertical-align:middle;background:'+defBg+';color:'+defCol+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'+discEl.textContent+'</span>';
+        return baseName+' <span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;vertical-align:middle;background:'+defBg+';color:'+defCol+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'+getDiscText(el)+'</span>';
       })(el);
       secData[secTitle].push({name:fullNm,count:cntText(el),price:p2,vatAmt:va2,checked:el.classList.contains('checked')});
     }
@@ -1689,7 +1694,7 @@ function goConsent(){
     else if(els[i].closest('.amber-sec')){defBg='#fef3c7';defCol='#d97706';}
     var itemPrice = parseInt(els[i].getAttribute('data-price'))||0;
     var itemVat = els[i].getAttribute('data-vat')==='true' ? Math.round(itemPrice*0.1) : 0;
-    items.push({label:baseName, badge:discEl?discEl.textContent:'', badgeBg:defBg, badgeCol:defCol, price:itemPrice, vatAmt:itemVat});
+    items.push({label:baseName, badge:getDiscText(els[i]), badgeBg:defBg, badgeCol:defCol, price:itemPrice, vatAmt:itemVat});
   }
   var totalPrice = items.reduce(function(s,it){return s+(it.price||0)+(it.vatAmt||0);},0);
   var dscC = getDiscount(); if(dscC) totalPrice -= dscC+Math.round(dscC*0.1);
