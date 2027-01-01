@@ -153,6 +153,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 .opt-btn.on{background:#0d1f3c;border-color:#0d1f3c;color:#fff;}
 .item-note{font-size:10px;font-weight:500;color:#8899aa;text-align:center;line-height:1.3;}
 .item-disc{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline;margin-left:6px;vertical-align:middle;}
+.item-note .item-disc{display:table;margin:2px auto;font-size:11px;white-space:nowrap;border:1px solid currentColor;}
 .steel-sec .item-disc{background:#dbeeff;color:#0369a1;}
 .teal-sec .item-disc{background:#ccfbf1;color:#0d9488;}
 .violet-sec .item-disc{background:#ede9fe;color:#6d28d9;}
@@ -375,10 +376,10 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="450000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">올리지오X</div></div>
-    <div class="item-count"><select class="opt-sel" onclick="event.stopPropagation()" onchange="oliChange(this)"><option value="450000">1회</option><option value="945000" data-disc="1">3회</option></select></div>
+    <div><div class="item-name">올리지오X</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="450000" data-note="300샷 · 적정 3회" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="720000" data-disc="20% 할인" data-note="300샷 · 적정 3회" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="945000" data-disc="30% 할인" data-note="300샷 · 적정 3회" onclick="btnChange(this,event)">3회</button></div></div>
+    <div class="item-count">1회</div>
     <div class="item-price">450,000</div>
-    <div class="item-note">적정 3회</div>
+    <div class="item-note">300샷 · 적정 3회</div>
   </div>
   <div class="item" data-price="300000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -490,28 +491,28 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="160000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">케라틴약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="160000" data-note="니들 1만 포함" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="390000" data-note="니들 3만 포함" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="690000" data-note="니들 6만 포함" onclick="btnChange(this,event)">6회</button></div></div>
+    <div><div class="item-name">케라틴약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="160000" data-note="니들 1만 포함" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="390000" data-disc="20% 할인" data-note="니들 3만 포함" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="690000" data-disc="30% 할인" data-note="니들 6만 포함" onclick="btnChange(this,event)">6회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">160,000</div>
     <div class="item-note">니들 1만 포함</div>
   </div>
   <div class="item" data-price="500000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">스킨부스터-ECM</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1400000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">스킨부스터-ECM</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1400000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">500,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="250000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">스킨부스터-알트코어</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">스킨부스터-알트코어</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">250,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="250000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">스킨부스터-PDRN</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">스킨부스터-PDRN</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">250,000</div>
     <div class="item-note"></div>
@@ -537,35 +538,35 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="500000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">ECM(진피재생약침)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1400000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">ECM(진피재생약침)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1400000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">500,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="400000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">라이트라인(주름개선)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="400000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="640000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1120000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">라이트라인(주름개선)</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="400000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="640000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1120000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">400,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="250000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">알트코어</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">알트코어</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">250,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="250000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">PDRN</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">PDRN</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="250000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="400000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="700000" data-disc="30% 할인" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">250,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">셀리사</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" data-note="니들 1만 추가" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-note="니들 2만 추가" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="420000" data-note="니들 4만 추가" onclick="btnChange(this,event)">4회</button></div></div>
+    <div><div class="item-name">셀리사</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" data-note="니들 1만 추가" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" data-note="니들 2만 추가" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="420000" data-disc="30% 할인" data-note="니들 4만 추가" onclick="btnChange(this,event)">4회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note">니들 1만 추가</div>
@@ -591,14 +592,14 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="500000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">다채움</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1050000" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">다채움</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="500000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="800000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="1050000" data-disc="30% 할인" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">500,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">고주파</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" data-note="100샷" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-note="100샷" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" data-note="100샷" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">고주파</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" data-note="100샷" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" data-note="100샷" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" data-disc="30% 할인" data-note="100샷" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note">100샷</div>
@@ -624,7 +625,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">팔자주름약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="360000" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="630000" onclick="btnChange(this,event)">6회</button></div></div>
+    <div><div class="item-name">팔자주름약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="360000" data-disc="20% 할인" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="630000" data-disc="30% 할인" onclick="btnChange(this,event)">6회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note"></div>
@@ -638,14 +639,14 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" data-disc="30% 할인" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="450000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">올리지오X</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="450000" data-note="적정 3회" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="720000" data-note="적정 3회" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="945000" data-note="적정 3회" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">올리지오X</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="450000" data-note="적정 3회" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="720000" data-disc="20% 할인" data-note="적정 3회" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="945000" data-disc="30% 할인" data-note="적정 3회" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">450,000</div>
     <div class="item-note">적정 3회</div>
@@ -666,7 +667,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="300000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">콜라겐부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" onclick="btnChange(this,event)">6cc</button></div></div>
+    <div><div class="item-name">콜라겐부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" data-disc="20% 할인" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" data-disc="30% 할인" onclick="btnChange(this,event)">6cc</button></div></div>
     <div class="item-count">2cc</div>
     <div class="item-price">300,000</div>
     <div class="item-note"></div>
@@ -706,14 +707,14 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="300000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">탄력부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" onclick="btnChange(this,event)">6cc</button></div></div>
+    <div><div class="item-name">탄력부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" data-disc="20% 할인" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" data-disc="30% 할인" onclick="btnChange(this,event)">6cc</button></div></div>
     <div class="item-count">2cc</div>
     <div class="item-price">300,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" data-disc="30% 할인" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note"></div>
@@ -746,14 +747,14 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="100000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">이중턱약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="100000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="420000" onclick="btnChange(this,event)">6회</button></div></div>
+    <div><div class="item-name">이중턱약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="100000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" onclick="btnChange(this,event)">3회</button><button type="button" class="opt-btn" data-v="420000" data-disc="30% 할인" onclick="btnChange(this,event)">6회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">100,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="150000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" onclick="btnChange(this,event)">3회</button></div></div>
+    <div><div class="item-name">k-온다</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="150000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" onclick="btnChange(this,event)">2회</button><button type="button" class="opt-btn" data-v="315000" data-disc="30% 할인" onclick="btnChange(this,event)">3회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">150,000</div>
     <div class="item-note"></div>
@@ -828,7 +829,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   </div>
   <div class="item" data-price="300000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">콜라겐부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" onclick="btnChange(this,event)">6cc</button></div></div>
+    <div><div class="item-name">콜라겐부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="300000" onclick="btnChange(this,event)">2cc</button><button type="button" class="opt-btn" data-v="480000" data-disc="20% 할인" onclick="btnChange(this,event)">4cc</button><button type="button" class="opt-btn" data-v="630000" data-disc="30% 할인" onclick="btnChange(this,event)">6cc</button></div></div>
     <div class="item-count">2cc</div>
     <div class="item-price">300,000</div>
     <div class="item-note"></div>
@@ -992,14 +993,14 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="100000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">미주모약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="100000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="480000" onclick="btnChange(this,event)">6회</button><button type="button" class="opt-btn" data-v="840000" onclick="btnChange(this,event)">12회</button></div></div>
+    <div><div class="item-name">미주모약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="100000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="480000" data-disc="20% 할인" onclick="btnChange(this,event)">6회</button><button type="button" class="opt-btn" data-v="840000" data-disc="30% 할인" onclick="btnChange(this,event)">12회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">100,000</div>
     <div class="item-note"></div>
   </div>
   <div class="item" data-price="50000" data-vat="true" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">베셀린부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="50000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" onclick="btnChange(this,event)">6회</button><button type="button" class="opt-btn" data-v="420000" onclick="btnChange(this,event)">12회</button></div></div>
+    <div><div class="item-name">베셀린부스터</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="50000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="240000" data-disc="20% 할인" onclick="btnChange(this,event)">6회</button><button type="button" class="opt-btn" data-v="420000" data-disc="30% 할인" onclick="btnChange(this,event)">12회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">50,000</div>
     <div class="item-note"></div>
@@ -1086,7 +1087,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="col-head"><span></span><span>시술명</span><span>기간/회수</span><span>가격</span><span>비고</span></div>
   <div class="item" data-price="50000" onclick="toggle(this)">
     <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><div class="item-name">다이어트약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="50000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="200000" onclick="btnChange(this,event)">5회</button><button type="button" class="opt-btn" data-v="350000" onclick="btnChange(this,event)">10회</button><button type="button" class="opt-btn" data-v="600000" onclick="btnChange(this,event)">20회</button></div></div>
+    <div><div class="item-name">다이어트약침</div><div class="opt-btns"><button type="button" class="opt-btn on" data-v="50000" onclick="btnChange(this,event)">1회</button><button type="button" class="opt-btn" data-v="200000" data-disc="20% 할인" onclick="btnChange(this,event)">5회</button><button type="button" class="opt-btn" data-v="350000" data-disc="30% 할인" onclick="btnChange(this,event)">10회</button><button type="button" class="opt-btn" data-v="600000" data-disc="40% 할인" onclick="btnChange(this,event)">20회</button></div></div>
     <div class="item-count">1회</div>
     <div class="item-price">50,000</div>
     <div class="item-note"></div>
@@ -1260,21 +1261,6 @@ function optChange(sl){
   el.classList.add('checked');
   updateSummary();
 }
-function oliChange(sl){
-  var el=sl.closest('.item');var opt=sl.options[sl.selectedIndex];var v=parseInt(opt.value)||0;
-  el.setAttribute('data-price',v);
-  el.querySelector('.item-price').textContent=v.toLocaleString();
-  var nm=el.querySelector('.item-name');
-  var disc=nm.querySelector('.item-disc');
-  if(opt.getAttribute('data-disc')==='1'){
-    if(!disc){disc=document.createElement('span');disc.className='item-disc';nm.appendChild(disc);}
-    disc.textContent='30% 할인';
-  } else if(disc){
-    nm.removeChild(disc);
-  }
-  el.classList.add('checked');
-  updateSummary();
-}
 /* 횟수/용량 버튼: 누르면 회수·가격·할인·비고가 함께 바뀜 */
 function setBtn(btn){
   var el=btn.closest('.item');var v=parseInt(btn.getAttribute('data-v'))||0;
@@ -1283,11 +1269,10 @@ function setBtn(btn){
   el.setAttribute('data-price',v);
   el.querySelector('.item-count').textContent=btn.textContent;
   el.querySelector('.item-price').textContent=v.toLocaleString();
-  el.querySelector('.item-note').textContent=btn.getAttribute('data-note')||'';
-  var nm=el.querySelector('.item-name');var disc=nm.querySelector('.item-disc');
-  if(disc)nm.removeChild(disc);
+  var note=el.querySelector('.item-note');
+  note.textContent=btn.getAttribute('data-note')||'';
   var d=btn.getAttribute('data-disc');
-  if(d){disc=document.createElement('span');disc.className='item-disc';disc.textContent=d;nm.appendChild(disc);}
+  if(d){var disc=document.createElement('span');disc.className='item-disc';disc.textContent=d;note.insertBefore(disc,note.firstChild);}
 }
 function btnChange(btn,e){
   if(e)e.stopPropagation();
@@ -1303,8 +1288,6 @@ function resetSelects(){
     var di=0;for(var k=0;k<ss[i].options.length;k++){if(ss[i].options[k].defaultSelected){di=k;break;}}
     ss[i].selectedIndex=di;var el=ss[i].closest('.item');var v=parseInt(ss[i].value)||0;
     el.setAttribute('data-price',v);el.querySelector('.item-price').textContent=v.toLocaleString();
-    var nm=el.querySelector('.item-name');var disc=nm?nm.querySelector('.item-disc'):null;
-    if(disc)nm.removeChild(disc);
   }
 }
 function cntText(el){
@@ -1564,7 +1547,7 @@ function doPrint(type){
     var cnt2=cntText(el);
     var nm2=(function(el){
       var nm=el.querySelector('.item-name'); if(!nm) return '';
-      var discEl=nm.querySelector('.item-disc');
+      var discEl=el.querySelector('.item-disc');
       var baseName=discEl?nm.firstChild.textContent.trim():nm.textContent.trim();
       if(!discEl) return baseName;
       var defBg='#dbeeff',defCol='#0369a1';
@@ -1605,7 +1588,7 @@ function doPrint(type){
       var va2=el.getAttribute('data-vat')==='true'?Math.round(p2*0.1):0;
       var fullNm=(function(el){
         var nm=el.querySelector('.item-name'); if(!nm) return '';
-        var discEl=nm.querySelector('.item-disc');
+        var discEl=el.querySelector('.item-disc');
         var baseName=discEl?nm.firstChild.textContent.trim():nm.textContent.trim();
         if(!discEl) return baseName;
         var defBg='#dbeeff',defCol='#0369a1';
@@ -1712,7 +1695,7 @@ function goConsent(){
   for(var i=0;i<els.length;i++){
     var nm = els[i].querySelector('.item-name');
     if(!nm) continue;
-    var discEl = nm.querySelector('.item-disc');
+    var discEl = els[i].querySelector('.item-disc');
     var baseName = discEl ? nm.firstChild.textContent.trim() : nm.textContent.trim();
     var defBg='#dbeeff',defCol='#0369a1';
     if(els[i].closest('.teal-sec')){defBg='#ccfbf1';defCol='#0d9488';}
