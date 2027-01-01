@@ -1,7 +1,7 @@
 {
   "name": "빼빼한의원 상담앱",
   "short_name": "빼빼한의원",
-  "description": "빼빼한의원 원내 상담 앱 - 시술내역, 클리닉패키지, 체험이벤트",
+  "description": "빼빼한의원 원내 상담 앱 - 시술내역, 클리닉패키지, 할인프로그램",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0d2210",

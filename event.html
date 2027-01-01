@@ -22,7 +22,7 @@
 </script>
 <meta name="theme-color" content="#8c1a32">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>빼빼한의원 1회 체험 이벤트</title>
+<title>빼빼한의원 할인 프로그램</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ────────────── 기본 ────────────── */
@@ -98,46 +98,27 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 .sec-title-text{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;letter-spacing:.22em;color:#fff;}
 .sec-title-en{margin-left:auto;font-size:9px;font-weight:300;letter-spacing:.1em;color:rgba(255,255,255,.5);}
 
-/* 섹션 본문: 2컬럼 */
-.sec-body{display:grid;grid-template-columns:1fr 1fr;border-top:none;}
-
-/* ── 왼쪽: 체험가 ── */
-.trial-col{border-right:1px solid #f0e8ec;}
-.teal-sec .trial-col{border-right:1px solid #d0eee6;}
-.gold-sec  .trial-col{border-right:1px solid #ede8c0;}
-.col-badge{
-  padding:6px 16px;font-size:9.5px;font-weight:600;
-  letter-spacing:.1em;color:#fff;
-}
-.pink-sec .col-badge{background:rgba(140,26,50,.75);}
-.gold-sec  .col-badge{background:rgba(122,98,24,.75);}
-.teal-sec  .col-badge{background:rgba(26,96,80,.75);}
+/* 컬럼 헤더 · 아이템 */
 .col-head{
-  display:grid;padding:5px 14px;
-  font-size:9px;font-weight:500;letter-spacing:.07em;color:#fff;
+  display:grid;grid-template-columns:38px 1fr 60px 100px 110px;padding:5px 14px 5px 10px;
+  font-size:9px;font-weight:600;letter-spacing:.07em;color:#fff;
 }
-.trial-col .col-head{grid-template-columns:1fr 100px 90px;}
 .pink-sec .col-head{background:rgba(140,26,50,.62);}
 .gold-sec  .col-head{background:rgba(122,98,24,.62);}
 .teal-sec  .col-head{background:rgba(26,96,80,.62);}
 .col-head span{text-align:center;}
-.col-head span:first-child{text-align:left;}
-
-/* 아이템 행 */
 .item{
-  display:grid;align-items:center;
-  padding:0 14px 0 10px;min-height:50px;
-  border-bottom:1px solid;cursor:pointer;
+  display:grid;grid-template-columns:38px 1fr 60px 100px 110px;align-items:center;
+  padding:0 14px 0 10px;min-height:58px;border-bottom:1px solid;cursor:pointer;
   transition:background .13s;user-select:none;
 }
-.trial-col .item{grid-template-columns:38px 1fr 100px 90px;}
+.item:last-child{border-bottom:none;}
 .pink-sec .item{background:#fff0f4;border-color:#f5ccd8;}
 .gold-sec  .item{background:#fffae6;border-color:#edd898;}
 .teal-sec  .item{background:#e8fff8;border-color:#9ae0cc;}
-.item:last-child{border-bottom:none;}
-.pink-sec .item.checked{background:#fce8ed;}
-.gold-sec  .item.checked{background:#fdf5d0;}
-.teal-sec  .item.checked{background:#d8f5ec;}
+.pink-sec .item.checked{background:#fbd9e1;}
+.gold-sec  .item.checked{background:#fbeeb8;}
+.teal-sec  .item.checked{background:#c4efe1;}
 
 /* 체크박스 */
 .cb{width:26px;height:26px;border-radius:7px;border:2px solid;display:flex;align-items:center;justify-content:center;transition:all .13s;flex-shrink:0;}
@@ -147,95 +128,30 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 .pink-sec .item.checked .cb{background:#8c1a32;border-color:#8c1a32;}
 .gold-sec  .item.checked .cb{background:#7a6218;border-color:#7a6218;}
 .teal-sec  .item.checked .cb{background:#1a6050;border-color:#1a6050;}
-.pink-sec .pkg-item.checked .cb{background:#8c1a32;border-color:#8c1a32;}
-.gold-sec  .pkg-item.checked .cb{background:#7a6218;border-color:#7a6218;}
-.teal-sec  .pkg-item.checked .cb{background:#1a6050;border-color:#1a6050;}
 .cb-svg{display:none;width:13px;height:13px;}
-.item.checked .cb-svg, .pkg-item.checked .cb-svg{display:block;}
+.item.checked .cb-svg{display:block;}
 
-.item-name{font-size:15px;font-weight:700;line-height:1.25;}
-.item-disc{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline;margin-left:6px;vertical-align:middle;}
-.pink-sec .item-disc{background:#fce8ed;color:#8c1a32;}
-.gold-sec .item-disc{background:#fdf5d0;color:#7a6218;}
-.teal-sec .item-disc{background:#d0f5ec;color:#1a6050;}
-.item-sub{font-size:11.5px;font-weight:500;color:#7a6870;margin-top:1px;}
+.item-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;}
+.item-name{font-size:18px;font-weight:700;line-height:1.35;word-break:keep-all;}
 .pink-sec .item-name{color:#5a0820;}
 .gold-sec  .item-name{color:#3a2800;}
 .teal-sec  .item-name{color:#022818;}
-
-.pr-event{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;text-align:center;line-height:1;}
-.pr-unit{font-size:9.5px;font-weight:400;}
+.opt-btns{display:flex;flex-wrap:wrap;gap:5px;padding:5px 0;margin-left:auto;}
+.opt-btn{min-width:42px;height:32px;padding:0 9px;border:1.5px solid #d8b8c0;border-radius:8px;background:#fff;color:#7a5060;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
+.opt-btn.on{background:#5a1028;border-color:#5a1028;color:#fff;}
+.teal-sec .opt-btn{border-color:#a8d4c6;color:#3a6a5c;}
+.teal-sec .opt-btn.on{background:#1a6050;border-color:#1a6050;color:#fff;}
+.item-count{font-size:12px;font-weight:600;text-align:center;color:#7a6870;}
+.pr-event{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;text-align:center;line-height:1.2;}
 .pink-sec .pr-event{color:#b00028;}
 .gold-sec  .pr-event{color:#7a5000;}
 .teal-sec  .pr-event{color:#006040;}
-.pr-orig{font-size:12px;font-weight:400;color:#b09098;text-decoration:line-through;text-align:center;}
-
-/* ── 오른쪽: 패키지 ── */
-.pkg-col{background:#fffcfd;}
-.gold-sec  .pkg-col{background:#fffef5;}
-.teal-sec  .pkg-col{background:#f8fffd;}
-.pkg-badge{
-  padding:6px 16px;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#fff;
-  display:flex;align-items:center;gap:6px;
-}
-.pink-sec .pkg-badge{background:rgba(140,26,50,.75);}
-.gold-sec  .pkg-badge{background:rgba(122,98,24,.75);}
-.teal-sec  .pkg-badge{background:rgba(26,96,80,.75);}
-
-/* 패키지 아이템 */
-.pkg-item{
-  display:grid;grid-template-columns:38px 1fr auto;
-  align-items:center;padding:0 14px 0 10px;min-height:50px;
-  border-bottom:1px solid;cursor:pointer;
-  transition:background .13s;user-select:none;gap:8px;
-}
-.pink-sec .pkg-item{background:#fffcfd;border-color:#f5e0e6;}
-.gold-sec  .pkg-item{background:#fffef5;border-color:#ede8b0;}
-.teal-sec  .pkg-item{background:#f8fffd;border-color:#b8ead8;}
-.pkg-item:last-child{border-bottom:none;}
-.pink-sec .pkg-item.checked{background:#fce8ed;}
-.gold-sec  .pkg-item.checked{background:#fdf5d0;}
-.teal-sec  .pkg-item.checked{background:#d0f5ec;}
-
-.pkg-name{font-size:14px;font-weight:700;line-height:1.3;}
-.pkg-desc{font-size:11.5px;font-weight:500;margin-top:2px;}
-.pink-sec .pkg-name{color:#6a1028;}
-.gold-sec  .pkg-name{color:#4a3808;}
-.teal-sec  .pkg-name{color:#0c3828;}
-.pink-sec .pkg-desc{color:#c04060;}
-.gold-sec  .pkg-desc{color:#9a7010;}
-.teal-sec  .pkg-desc{color:#0a7050;}
-
-.pkg-price-wrap{text-align:right;flex-shrink:0;}
-.pkg-price{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;white-space:nowrap;}
-.pink-sec .pkg-price{color:#c01038;}
-.gold-sec  .pkg-price{color:#9a7010;}
-.teal-sec  .pkg-price{color:#0a7050;}
-.pkg-tag{
-  display:inline-block;margin-top:3px;padding:2px 7px;border-radius:10px;
-  font-size:9px;font-weight:500;white-space:nowrap;
-}
-.pink-sec .pkg-tag{background:#fce8ed;color:#9a1028;}
-.gold-sec  .pkg-tag{background:#fdf5d0;color:#7a5010;}
-.teal-sec  .pkg-tag{background:#d0f5ec;color:#0a5038;}
-
-/* 강추 아이템 */
-.pkg-item.best{
-  background:linear-gradient(135deg,#fff8e8 0%,#fff3e0 100%)!important;
-  border-left:4px solid #e8a000!important;
-  border-bottom:2px solid #f0c040!important;
-}
-.pkg-item.best .pkg-name{color:#7a4500!important;font-weight:700!important;}
-.pkg-item.best .pkg-price{color:#c06000!important;}
-.best-badge{
-  display:inline-flex;align-items:center;gap:3px;
-  background:linear-gradient(135deg,#e8a000,#f5c000);
-  color:#fff;font-size:9.5px;font-weight:700;
-  padding:2px 9px;border-radius:10px;margin-top:3px;
-  letter-spacing:0.04em;
-  box-shadow:0 1px 4px rgba(200,120,0,0.35);
-}
-.pkg-item.best.checked{background:linear-gradient(135deg,#fde8c0 0%,#fdd890 100%)!important;}
+.item-note{text-align:center;}
+.pr-orig{font-size:11.5px;color:#8a7078;text-decoration:line-through;}
+.item-disc{display:table;margin:2px auto 0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff;white-space:nowrap;}
+.pink-sec .item-disc{background:#8c1a32;}
+.gold-sec .item-disc{background:#7a6218;}
+.teal-sec .item-disc{background:#1a6050;}
 
 /* 인쇄 안내 배너 */
 #print-guide-bar{
@@ -376,7 +292,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
 /* 터치 이벤트 보장 */
-.item, .pkg-item{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);cursor:pointer;}
+.item{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);cursor:pointer;}
 
 /* 인쇄: #print-area만 표시 */
 @media print{
@@ -426,8 +342,8 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
   <div class="header-row1">
     <div class="header-left">
       <img src="logo-color.png" alt="빼빼한의원" style="height:40px;width:auto;display:block;margin-bottom:4px;">
-      <div class="main-title">1회 체험 이벤트</div>
-      <div class="sub-title">Special Experience Event</div>
+      <div class="main-title"><span id="prog-month"></span> 할인 프로그램</div>
+      <div class="sub-title">Monthly Discount Program</div>
     </div>
 
     <!-- 환자 정보 -->
@@ -467,275 +383,13 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 <!-- ── 콘텐츠 ── -->
 <div class="content">
 
-  <!-- ═══ 리프팅 ═══ -->
-  <div class="sec-wrap pink-sec">
-    <div class="sec-title">
-      <span class="sec-title-text">리 프 팅</span>
-      <span class="sec-title-en">LIFTING</span>
-    </div>
-    <div class="sec-body">
-      <!-- 체험가 -->
-      <div class="trial-col">
-        <div class="col-badge">1 회 &nbsp; 체 험 가</div>
-        <div class="col-head"><span>시술명</span><span>1회 체험가</span><span>정 가</span></div>
-        <div class="item" data-price="9900" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="item-name">슈링크유니버스 <span class="item-disc">82%</span></div><div class="item-sub">100샷</div></div>
-          <div class="pr-event">9,900<span class="pr-unit">원</span></div>
-          <div class="pr-orig">55,000원</div>
-        </div>
-        <div class="item" data-price="29700" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="item-name">슈링크유니버스 <span class="item-disc">82%</span></div><div class="item-sub">300샷</div></div>
-          <div class="pr-event">29,700<span class="pr-unit">원</span></div>
-          <div class="pr-orig">165,000원</div>
-        </div>
-        <div class="item" data-price="55000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">온다 <span class="item-disc">67%</span></div>
-          <div class="pr-event">55,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">165,000원</div>
-        </div>
-        <div class="item" data-price="50000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">이중턱 약침 <span class="item-disc">50%</span></div>
-          <div class="pr-event">50,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">100,000원</div>
-        </div>
-      </div>
-      <!-- 패키지 -->
-      <div class="pkg-col">
-        <div class="pkg-badge">✦ &nbsp;패 키 지 &nbsp; 프 로 그 램</div>
-        <div class="pkg-item" data-price="315000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">슈링크유니버스 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">315,000원</div><div><span class="pkg-tag">30% 할인</span></div></div>
-        </div>
-        <div class="pkg-item" data-price="315000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">온다 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">315,000원</div><div><span class="pkg-tag">30% 할인</span></div></div>
-        </div>
-        <div class="pkg-item" data-price="210000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">이중턱 약침 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">210,000원</div><div><span class="pkg-tag">30% 할인</span></div></div>
-        </div>
-        <div class="pkg-item" data-price="530000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">슈링크유니버스 + 온다 각 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">530,000원</div><div><span class="pkg-tag">추가 10만원 할인</span></div></div>
-        </div>
-        <div class="pkg-item" data-price="475000" data-vat-fixed="26500" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">슈링크유니버스 + 이중턱 약침 각 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">475,000원</div><div><span class="pkg-tag">추가 5만원 할인</span></div></div>
-        </div>
-        <div class="pkg-item" data-price="475000" data-vat-fixed="26500" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">온다 + 이중턱 약침 각 3회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">475,000원</div><div><span class="pkg-tag">추가 5만원 할인</span></div></div>
-        </div>
-        <div class="pkg-item best" data-price="680000" data-vat-fixed="53000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name" style="font-size:11px;white-space:nowrap;">슈링크유니버스 + 온다 + 이중턱 약침 각 3회</div><span class="best-badge">⭐ 강 추 프 로 그 램</span></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">680,000원</div><div><span class="pkg-tag">추가 10만원 할인</span>&nbsp;<span class="pkg-tag">이중턱 50% 적용</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ 미백·탄력 ═══ -->
-  <div class="sec-wrap gold-sec">
-    <div class="sec-title">
-      <span class="sec-title-text">미 백 · 탄 력</span>
-      <span class="sec-title-en">BRIGHTENING &amp; FIRMING</span>
-    </div>
-    <div class="sec-body">
-      <!-- 체험가 -->
-      <div class="trial-col">
-        <div class="col-badge">1 회 &nbsp; 체 험 가</div>
-        <div class="col-head"><span>시술명</span><span>1회 체험가</span><span>정 가</span></div>
-        <div class="item" data-price="55000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">GD토닝 <span class="item-disc">67%</span></div>
-          <div class="pr-event">55,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">165,000원</div>
-        </div>
-        <div class="item" data-price="55000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">어븀부스터 CIELO <span class="item-disc">67%</span></div>
-          <div class="pr-event">55,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">165,000원</div>
-        </div>
-        <div class="item" data-price="132000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">어븀부스터 RADIJU <span class="item-disc">47%</span></div>
-          <div class="pr-event">132,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">250,000원</div>
-        </div>
-        <div class="item" data-price="165000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">어븀부스터 PLLA <span class="item-disc">45%</span></div>
-          <div class="pr-event">165,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">300,000원</div>
-        </div>
-        <div class="item" data-price="55000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">동안약침 <span class="item-disc">63%</span></div>
-          <div class="pr-event">55,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">150,000원</div>
-        </div>
-      </div>
-      <!-- 패키지 -->
-      <div class="pkg-col">
-        <div class="pkg-badge">✦ &nbsp;패 키 지 &nbsp; 프 로 그 램</div>
-        <div class="pkg-item" data-price="420000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 4회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">420,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="420000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">부스터 4회 C</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">420,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="800000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">부스터 4회 R</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">800,000원</div><span class="pkg-tag">20% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="840000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">부스터 4회 P</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">840,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="420000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">동안약침 4회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">420,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="740000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 C</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">740,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="1120000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 R</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,120,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="1160000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 P</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,160,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="740000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 동안약침 4회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">740,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="740000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">동안약침 + 부스터 4회 C</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">740,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="1120000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">동안약침 + 부스터 4회 R</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,120,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="1160000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">동안약침 + 부스터 4회 P</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,160,000원</div><span class="pkg-tag">추가 10만원 할인</span></div>
-        </div>
-        <div class="pkg-item best" data-price="1040000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 C + 동안약침</div><span class="best-badge">⭐ 강 추 프 로 그 램</span></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,040,000원</div><span class="pkg-tag">동안약침 50% 할인</span></div>
-        </div>
-        <div class="pkg-item best" data-price="1420000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 R + 동안약침</div><span class="best-badge">⭐ 강 추 프 로 그 램</span></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,420,000원</div><span class="pkg-tag">동안약침 50% 할인</span></div>
-        </div>
-        <div class="pkg-item best" data-price="1460000" data-vat="true" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">GD토닝 + 부스터 4회 P + 동안약침</div><span class="best-badge">⭐ 강 추 프 로 그 램</span></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">1,460,000원</div><span class="pkg-tag">동안약침 50% 할인</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ 다이어트 ═══ -->
-  <div class="sec-wrap teal-sec">
-    <div class="sec-title">
-      <span class="sec-title-text">다 이 어 트</span>
-      <span class="sec-title-en">DIET</span>
-    </div>
-    <div class="sec-body">
-      <!-- 체험가 -->
-      <div class="trial-col">
-        <div class="col-badge">1 회 &nbsp; 체 험 가 &nbsp;<span style="font-size:8.5px;font-weight:300;opacity:.8;">(부가세 포함)</span></div>
-        <div class="col-head"><span>시술명</span><span>1회 체험가</span><span>정 가</span></div>
-        <div class="item" data-price="25000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">다이어트 약침 <span class="item-disc">50%</span></div>
-          <div class="pr-event">25,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">50,000원</div>
-        </div>
-        <div class="item" data-price="50000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="item-name">이중턱 약침 <span class="item-disc">50%</span></div>
-          <div class="pr-event">50,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">100,000원</div>
-        </div>
-        <div class="item" data-price="5000" data-kind="trial" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="item-name">빼빼환 <span class="item-disc">50%</span></div><div class="item-sub">2일분</div></div>
-          <div class="pr-event">5,000<span class="pr-unit">원</span></div>
-          <div class="pr-orig">10,000원</div>
-        </div>
-      </div>
-      <!-- 패키지 -->
-      <div class="pkg-col">
-        <div class="pkg-badge">✦ &nbsp;패 키 지 &nbsp; 프 로 그 램 &nbsp;<span style="font-size:8.5px;font-weight:300;opacity:.75;">(부가세 포함)</span></div>
-        <div class="pkg-item" data-price="125000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">빼빼환 1개월</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">125,000원</div></div>
-        </div>
-        <div class="pkg-item" data-price="237500" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">빼빼환 2개월</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">237,500원</div></div>
-        </div>
-        <div class="pkg-item" data-price="350000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">빼빼환 3개월</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">350,000원</div></div>
-        </div>
-        <div class="pkg-item" data-price="350000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">다이어트 약침 10회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">350,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-        <div class="pkg-item" data-price="350000" data-kind="pkg" onclick="toggle(this)">
-          <div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="pkg-name">이중턱 약침 5회</div></div>
-          <div class="pkg-price-wrap"><div class="pkg-price">350,000원</div><span class="pkg-tag">30% 할인</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- 할인 프로그램 (아래 스크립트의 PROGRAM 목록으로 자동 생성) -->
+  <div id="prog-list" style="display:flex;flex-direction:column;gap:14px;"></div>
 
   <!-- 안내 -->
   <div class="notice-card">
-    <div class="n-row"><span class="n-dot">✦</span><span>체험 프로그램은 부가세 포함. &nbsp;패키지 프로그램은 부가세 별도 가격입니다</span></div>
-    <div class="n-row"><span class="n-dot">✦</span><span>1회 체험 프로그램은 동일 시술에 한하여 1회만 적용됩니다</span></div>
-    <div class="n-row"><span class="n-dot">✦</span><span>패키지 시술권은 구매일로부터 1년 이내 사용을 권장합니다</span></div>
+    <div class="n-row"><span class="n-dot">✦</span><span>할인 프로그램은 부가세 별도 가격입니다</span></div>
+    <div class="n-row"><span class="n-dot">✦</span><span>시술권은 구매일로부터 1년 이내 사용을 권장합니다</span></div>
     <div class="n-row"><span class="n-dot">✦</span><span>일반침 또는 특수침 치료시 본인부담금이 별도 발생합니다</span></div>
     <div class="n-row"><span class="n-dot">✦</span><span>메조건 사용시 팁비용 회당 만원 별도</span></div>
     <div class="n-row"><span class="n-dot">✦</span><span>예약 및 문의 &nbsp;02-2038-2114</span></div>
@@ -745,8 +399,7 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 <div class="summary-bar" style="margin:0 14px 14px;">
     <div class="s-left">
       선택된 항목 <strong id="cnt">0</strong>개 &nbsp;|&nbsp;
-      체험가 <strong id="trial-sum">0</strong>원 &nbsp;·&nbsp;
-      패키지 <strong id="pkg-sum">0</strong>원
+      합계 <strong id="sum">0</strong>원
       &nbsp;|&nbsp; 부가세 <strong id="vat-sum" style="color:#ffd0a0;">0</strong>원 별도
     </div>
     <div class="s-right">
@@ -864,8 +517,75 @@ body{zoom:1.2;-moz-transform:scale(1.2);-moz-transform-origin:0 0;}
 
 <script>
 /* ====================================================
-   빼빼한의원 체험이벤트 앱 - ES5 완전호환 (Android file://)
+   빼빼한의원 할인 프로그램 앱 - ES5 완전호환 (Android file://)
    ==================================================== */
+
+/* ════════ 이달의 할인 프로그램 ════════
+   매달 이 목록만 바꾸면 화면·인쇄·동의서에 모두 반영됩니다.
+   rate : 할인율(%) — 정가는 할인가와 할인율로 자동 계산
+   color: pink / teal / gold
+   opts : [회수, 할인가(부가세 별도)] */
+var PROGRAM = {
+  year: 2027, month: 1,
+  groups: [
+    { rate: 50, color: 'pink', items: [
+      { name: '동안약침',            opts: [['1회', 75000], ['3회', 225000], ['6회', 450000]] },
+      { name: 'GD토닝',              opts: [['1회', 75000], ['2회', 150000]] },
+      { name: 'Cellisa 스킨부스터',  opts: [['1회', 75000], ['2회', 150000], ['4회', 300000]] }
+    ]},
+    { rate: 30, color: 'teal', items: [
+      { name: '올리지오X',           opts: [['1회', 315000], ['2회', 630000], ['3회', 945000]] },
+      { name: 'k-온다',              opts: [['1회', 105000], ['2회', 210000], ['3회', 315000]] },
+      { name: 'ECM 스킨부스터',      opts: [['1회', 350000], ['2회', 700000], ['4회', 1400000]] }
+    ]}
+  ]
+};
+function progTitle() { return PROGRAM.year + '년 ' + PROGRAM.month + '월 할인 프로그램'; }
+function renderProgram() {
+  document.getElementById('prog-month').textContent = PROGRAM.month + '월';
+  var html = '';
+  for (var g = 0; g < PROGRAM.groups.length; g++) {
+    var gr = PROGRAM.groups[g];
+    html += '<div class="sec-wrap ' + gr.color + '-sec">'
+      + '<div class="sec-title"><span class="sec-title-text">' + PROGRAM.month + '월 ' + gr.rate + '% 할인 프로그램</span>'
+      + '<span class="sec-title-en">' + gr.rate + '% OFF</span></div>'
+      + '<div class="col-head"><span></span><span>시술명</span><span>회수</span><span>할인가</span><span>정가</span></div>';
+    for (var i = 0; i < gr.items.length; i++) {
+      var it = gr.items[i], btns = '';
+      for (var o = 0; o < it.opts.length; o++) {
+        btns += '<button type="button" class="opt-btn" data-v="' + it.opts[o][1] + '" onclick="btnChange(this,event)">' + it.opts[o][0] + '</button>';
+      }
+      html += '<div class="item" data-rate="' + gr.rate + '" data-vat="true" onclick="toggle(this)">'
+        + '<div class="cb"><svg class="cb-svg" viewBox="0 0 13 13" fill="none"><polyline points="2,6.5 5.5,10.5 11,2.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+        + '<div class="item-main"><div class="item-name">' + it.name + '</div><div class="opt-btns">' + btns + '</div></div>'
+        + '<div class="item-count"></div><div class="pr-event"></div>'
+        + '<div class="item-note"><div class="pr-orig"></div><span class="item-disc">' + gr.rate + '% 할인</span></div></div>';
+    }
+    html += '</div>';
+  }
+  document.getElementById('prog-list').innerHTML = html;
+  resetOptions();
+}
+/* 회수 버튼: 회수·할인가·정가가 함께 바뀜 */
+function setBtn(btn) {
+  var el = btn.closest('.item'), v = parseInt(btn.getAttribute('data-v'));
+  var bs = el.querySelectorAll('.opt-btn');
+  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === btn);
+  el.setAttribute('data-price', v);
+  el.querySelector('.item-count').textContent = btn.textContent;
+  el.querySelector('.pr-event').textContent = v.toLocaleString();
+  el.querySelector('.pr-orig').textContent = Math.round(v / (1 - el.getAttribute('data-rate') / 100)).toLocaleString();
+}
+function btnChange(btn, e) {
+  if (e) e.stopPropagation();
+  setBtn(btn);
+  btn.closest('.item').classList.add('checked');
+  updateSummary();
+}
+function resetOptions() {
+  var fb = document.querySelectorAll('.opt-btn:first-child');
+  for (var i = 0; i < fb.length; i++) setBtn(fb[i]);
+}
 
 // 전역 오류 캐치
 window.onerror = function(msg, src, line) {
@@ -875,32 +595,28 @@ window.onerror = function(msg, src, line) {
 };
 
 window.onload = function() {
-  // 모든 항목에 고유 ID 자동 할당
-  try {
-    var items = document.querySelectorAll('.item, .pkg-item');
-    for (var idx = 0; idx < items.length; idx++) {
-      var item = items[idx];
-      if (!item.getAttribute('data-id')) {
-        var kind = item.getAttribute('data-kind') || 'item';
-        var price = item.getAttribute('data-price');
-        var id = kind + '_' + price + '_' + idx;
-        item.setAttribute('data-id', id);
-      }
-    }
-  } catch(e) {}
-
+  renderProgram();
   try { renderHistory(); } catch(e) {}
   try { initSig(); } catch(e) {}
 
-  // 저장된 상태 복원
-  try { restoreSavedState(); } catch(e) {}
-
   // Android PWA zoom 환경에서 onclick 좌표 어긋남 보완
+  var tx = 0, ty = 0;
+  document.addEventListener('touchstart', function(e) {
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive: true});
   document.addEventListener('touchend', function(e) {
     if(window.penOn) return;
+    // 화면을 밀어서 스크롤한 경우는 선택으로 처리하지 않음
+    var ct = e.changedTouches[0];
+    if(Math.abs(ct.clientX - tx) > 10 || Math.abs(ct.clientY - ty) > 10) return;
     var t = e.target;
     while(t && t !== document.body) {
-      if(t.classList && (t.classList.contains('item') || t.classList.contains('pkg-item'))) {
+      if(t.classList && t.classList.contains('opt-btn')) {
+        e.preventDefault();
+        btnChange(t);
+        return;
+      }
+      if(t.classList && t.classList.contains('item')) {
         e.preventDefault();
         toggle(t);
         return;
@@ -929,30 +645,24 @@ function toggle(el) {
 }
 
 /* ── 요약 업데이트 ── */
+function getTotals(items) {
+  var r = { sum: 0, vat: 0 };
+  for (var i = 0; i < items.length; i++) { r.sum += items[i].price; r.vat += items[i].vatAmt; }
+  r.total = r.sum + r.vat;
+  return r;
+}
 function updateSummary() {
-  var all = document.querySelectorAll('.item.checked,.pkg-item.checked');
-  var trial = 0, pkg = 0, vat = 0;
-  for (var i = 0; i < all.length; i++) {
-    var el = all[i];
-    var p = parseInt(el.getAttribute('data-price'));
-    if (el.getAttribute('data-kind') === 'trial') trial += p; else pkg += p;
-    var vf = el.getAttribute('data-vat-fixed');
-    if (vf) {
-      vat += parseInt(vf);
-    } else if (el.getAttribute('data-vat') === 'true') {
-      vat += Math.round(p * 0.1);
-    }
-  }
-  document.getElementById('cnt').textContent = all.length;
-  document.getElementById('trial-sum').textContent = trial.toLocaleString();
-  document.getElementById('pkg-sum').textContent = pkg.toLocaleString();
-  document.getElementById('vat-sum').textContent = vat.toLocaleString();
-  document.getElementById('total').innerHTML = (trial + pkg + vat).toLocaleString() + ' <span>\uC6D0</span>';
+  var items = getCheckedItems(), t = getTotals(items);
+  document.getElementById('cnt').textContent = items.length;
+  document.getElementById('sum').textContent = t.sum.toLocaleString();
+  document.getElementById('vat-sum').textContent = t.vat.toLocaleString();
+  document.getElementById('total').innerHTML = t.total.toLocaleString() + ' <span>원</span>';
 }
 
 /* ── 초기화 ── */
 function resetAll() {
-  var els = document.querySelectorAll('.item.checked,.pkg-item.checked');
+  resetOptions();
+  var els = document.querySelectorAll('.item.checked');
   for (var i = 0; i < els.length; i++) els[i].classList.remove('checked');
   document.getElementById('inp-chart').value = '';
   document.getElementById('inp-name').value = '';
@@ -1003,7 +713,7 @@ function setAll(a) {
 }
 
 function getItemLabel(el) {
-  var n = el.querySelector('.item-name,.pkg-name');
+  var n = el.querySelector('.item-name');
   return n ? n.textContent : '';
 }
 
@@ -1015,14 +725,14 @@ function saveRecord() {
   if (!name) { showToast('\ud658\uc790 \uc774\ub984\uc744 \uc785\ub825\ud574 \uc8fc\uc138\uc694'); return; }
   if (!date) { showToast('\ub0a0\uc9dc\ub97c \uc785\ub825\ud574 \uc8fc\uc138\uc694'); return; }
 
-  var allEls = document.querySelectorAll('.item.checked,.pkg-item.checked');
+  var allEls = document.querySelectorAll('.item.checked');
   var items = [];
   var total = 0;
   for (var i = 0; i < allEls.length; i++) {
     var el = allEls[i];
     var p = parseInt(el.getAttribute('data-price'));
     total += p;
-    items.push({ label: getItemLabel(el), kind: el.getAttribute('data-kind'), price: p });
+    items.push({ label: getItemLabel(el), count: el.querySelector('.item-count').textContent, rate: el.getAttribute('data-rate'), price: p });
   }
 
   var rec = { id: Date.now(), chart: chart, name: name, date: date, items: items, total: total, sig: sigSavedData || null };
@@ -1048,20 +758,23 @@ function loadRecord(id) {
   document.getElementById('inp-name').value = rec.name;
   document.getElementById('inp-date').value = rec.date;
 
-  var els = document.querySelectorAll('.item.checked,.pkg-item.checked');
+  var els = document.querySelectorAll('.item.checked');
   for (var i = 0; i < els.length; i++) els[i].classList.remove('checked');
 
+  resetOptions();
+  // 회수와 금액이 지금 프로그램과 같은 항목만 복원
+  var missed = 0;
   for (var s = 0; s < rec.items.length; s++) {
-    var saved = rec.items[s];
-    var all2 = document.querySelectorAll('.item,.pkg-item');
-    for (var j = 0; j < all2.length; j++) {
-      var el = all2[j];
-      if (el.getAttribute('data-kind') === saved.kind &&
-          parseInt(el.getAttribute('data-price')) === saved.price &&
-          getItemLabel(el) === saved.label) {
-        el.classList.add('checked'); break;
+    var saved = rec.items[s], found = false;
+    var bs = document.querySelectorAll('.opt-btn');
+    for (var j = 0; j < bs.length; j++) {
+      var el = bs[j].closest('.item');
+      if (!el.classList.contains('checked') && getItemLabel(el) === saved.label && bs[j].textContent === saved.count
+          && el.getAttribute('data-rate') === saved.rate && parseInt(bs[j].getAttribute('data-v')) === saved.price) {
+        btnChange(bs[j]); found = true; break;
       }
     }
+    if (!found) missed++;
   }
   updateSummary();
   // 저장된 서명 복원
@@ -1090,7 +803,7 @@ function loadRecord(id) {
     sigHasMark = false;
   }
   window.scrollTo(0, 0);
-  showToast(rec.name + ' \uae30\ub85d\uc744 \ubd88\ub7ec\uc654\uc2b5\ub2c8\ub2e4');
+  showToast(rec.name + ' 기록을 불러왔습니다' + (missed ? ' (지금 프로그램에 없는 항목 ' + missed + '개 제외)' : ''));
 }
 
 /* ── 기록 삭제 ── */
@@ -1118,7 +831,7 @@ function renderHistory() {
     var r = all[i];
     var ds = r.date.replace(/-/g, '.');
     var labels = [];
-    for (var j = 0; j < r.items.length; j++) labels.push(r.items[j].label);
+    for (var j = 0; j < r.items.length; j++) labels.push(r.items[j].label + (r.items[j].count ? ' ' + r.items[j].count : ''));
     var its = labels.length ? labels.join(', ') : '\uc120\ud0dd \uc5c6\uc74c';
     html += '<div class="h-row" onclick="loadRecord(' + r.id + ')">'
       + '<div class="h-info">'
@@ -1234,7 +947,7 @@ function clearSavedSig() {
 
 
 function openPrintModal() {
-  var checked = document.querySelectorAll('.item.checked,.pkg-item.checked');
+  var checked = document.querySelectorAll('.item.checked');
   if (!checked.length) { showToast('\uc120\ud0dd\ub41c \ud56d\ubaa9\uc774 \uc5c6\uc2b5\ub2c8\ub2e4'); return; }
   document.getElementById('print-overlay').classList.add('open');
 }
@@ -1254,63 +967,37 @@ function getPatientInfo() {
 
 /* ── 선택 항목 수집 ── */
 function getCheckedItems() {
-  var els = document.querySelectorAll('.item.checked,.pkg-item.checked');
+  var els = document.querySelectorAll('.item.checked');
   var result = [];
   for (var i = 0; i < els.length; i++) {
-    var el = els[i];
-    var nameEl = el.querySelector('.item-name,.pkg-name');
-    var subEl = el.querySelector('.item-sub,.pkg-desc');
-    var tagEl = el.querySelector('.pkg-tag');
-    var p = parseInt(el.getAttribute('data-price'));
-    var vf = el.getAttribute('data-vat-fixed');
-    var va = el.getAttribute('data-vat');
-    var vatAmt = vf ? parseInt(vf) : (va === 'true' ? Math.round(p * 0.1) : 0);
+    var p = parseInt(els[i].getAttribute('data-price'));
     result.push({
-      id: el.getAttribute('data-id') || (el.getAttribute('data-kind') + '_' + i),
-      name: nameEl ? nameEl.textContent : '',
-      sub: subEl ? subEl.textContent : '',
-      tag: tagEl ? tagEl.textContent : '',
-      price: p, vatAmt: vatAmt,
-      kind: el.getAttribute('data-kind'),
-      isVat: !!(vf || va === 'true'),
-      isBest: el.classList.contains('best')
+      name: getItemLabel(els[i]) + ' ' + els[i].querySelector('.item-count').textContent,
+      tag: els[i].querySelector('.item-disc').textContent,
+      price: p, vatAmt: els[i].getAttribute('data-vat') === 'true' ? Math.round(p * 0.1) : 0
     });
   }
   return result;
 }
 
-/* ── 전체 섹션 수집 ── */
+/* ── 전체 섹션 수집 (회수별로 한 줄씩) ── */
 function getAllSections() {
   var secs = [];
   var secEls = document.querySelectorAll('.sec-wrap');
   for (var i = 0; i < secEls.length; i++) {
     var sec = secEls[i];
-    var titleEl = sec.querySelector('.sec-title-text');
     var isPink = sec.classList.contains('pink-sec');
     var isGold = sec.classList.contains('gold-sec');
-    var color = isPink ? '#8c1a32' : (isGold ? '#7a6218' : '#1a6050');
-    var bgLight = isPink ? '#fff5f7' : (isGold ? '#fffbee' : '#f0fffb');
-    var pkgBg = isPink ? '#fffcfd' : (isGold ? '#fffef5' : '#f8fffd');
-    var itemEls = sec.querySelectorAll('.item');
+    var bs = sec.querySelectorAll('.opt-btn');
     var items = [];
-    for (var j = 0; j < itemEls.length; j++) {
-      var el = itemEls[j];
-      var nm = el.querySelector('.item-name');
-      var sub = el.querySelector('.item-sub');
-      items.push({ name: nm ? nm.textContent : '', sub: sub ? sub.textContent : '',
-        price: parseInt(el.getAttribute('data-price')), checked: el.classList.contains('checked'), kind: 'trial' });
+    for (var j = 0; j < bs.length; j++) {
+      var el = bs[j].closest('.item');
+      items.push({ name: getItemLabel(el) + ' ' + bs[j].textContent, price: parseInt(bs[j].getAttribute('data-v')),
+        checked: el.classList.contains('checked') && bs[j].classList.contains('on') });
     }
-    var pkgEls = sec.querySelectorAll('.pkg-item');
-    var pkgs = [];
-    for (var j = 0; j < pkgEls.length; j++) {
-      var el = pkgEls[j];
-      var nm = el.querySelector('.pkg-name');
-      var tg = el.querySelector('.pkg-tag');
-      pkgs.push({ name: nm ? nm.textContent : '', tag: tg ? tg.textContent : '',
-        price: parseInt(el.getAttribute('data-price')), checked: el.classList.contains('checked'),
-        isBest: el.classList.contains('best'), kind: 'pkg' });
-    }
-    secs.push({ title: titleEl ? titleEl.textContent : '', color: color, bgLight: bgLight, pkgBg: pkgBg, items: items, pkgs: pkgs });
+    secs.push({ title: sec.querySelector('.sec-title-text').textContent,
+      color: isPink ? '#8c1a32' : (isGold ? '#7a6218' : '#1a6050'),
+      bgLight: isPink ? '#fff5f7' : (isGold ? '#fffbee' : '#f0fffb'), items: items });
   }
   return secs;
 }
@@ -1338,49 +1025,23 @@ var PRINT_STYLE = '<style>'
 
 /* ── 환자용 인쇄 내용 생성 ── */
 function getPatientContent(info, items, sigData) {
-  var trialItems = [], pkgItems = [];
-  for (var i = 0; i < items.length; i++) {
-    if (items[i].kind === 'trial') trialItems.push(items[i]);
-    else pkgItems.push(items[i]);
-  }
-  var trialTotal = 0, pkgTotal = 0, vatTotal = 0;
-  for (var i = 0; i < trialItems.length; i++) trialTotal += trialItems[i].price;
-  for (var i = 0; i < pkgItems.length; i++) pkgTotal += pkgItems[i].price;
-  for (var i = 0; i < items.length; i++) vatTotal += items[i].vatAmt;
-  var grandTotal = trialTotal + pkgTotal + vatTotal;
+  var t = getTotals(items), vatTotal = t.vat, grandTotal = t.total;
 
   var rs = 'display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #f0e0e6;';
   var ns = 'font-size:13px;font-weight:600;color:#5a1028;font-family:sans-serif;';
   var ps = 'font-family:serif;font-size:13px;font-weight:700;color:#8c1a32;white-space:nowrap;';
   var ts = 'font-size:9px;background:#fce8ed;color:#8c1a32;padding:1px 7px;border-radius:8px;margin-left:7px;';
 
-  var trialRows = '';
-  for (var i = 0; i < trialItems.length; i++) {
-    var it = trialItems[i];
-    trialRows += '<div style="' + rs + '">'
-      + '<div><span style="' + ns + '">' + it.name + '</span>'
-      + (it.sub ? '<span style="font-size:10px;color:#9a7080;margin-left:5px;">' + it.sub + '</span>' : '')
-      + (it.isVat ? '<span style="font-size:8.5px;background:#fff0d0;color:#9a6000;padding:1px 6px;border-radius:6px;margin-left:6px;">부가세별도</span>' : '')
+  var rows = '';
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    rows += '<div style="' + rs + '">'
+      + '<div><span style="' + ns + '">' + it.name + '</span><span style="' + ts + '">' + it.tag + '</span>'
+      + (it.vatAmt ? '<span style="font-size:8.5px;background:#fff0d0;color:#9a6000;padding:1px 6px;border-radius:6px;margin-left:4px;">부가세별도</span>' : '')
       + '</div>'
       + '<div style="text-align:right;">'
       + '<span style="' + ps + '">' + it.price.toLocaleString() + '원</span>'
-      + (it.isVat ? '<div style="font-size:9px;color:#b08000;">+VAT ' + it.vatAmt.toLocaleString() + '원</div>' : '')
-      + '</div></div>';
-  }
-
-  var pkgRows = '';
-  for (var i = 0; i < pkgItems.length; i++) {
-    var it = pkgItems[i];
-    pkgRows += '<div style="' + rs + (it.isBest ? 'background:#fff8e8;' : '') + '">'
-      + '<div>'
-      + '<span style="' + ns + 'color:' + (it.isBest ? '#7a4500' : '#5a1028') + ';">' + it.name + '</span>'
-      + (it.isBest ? '<span style="font-size:9px;background:#e8a000;color:#fff;padding:1px 7px;border-radius:8px;margin-left:6px;font-weight:700;">⭐ 강추</span>' : '')
-      + (it.tag ? '<span style="' + ts + '">' + it.tag + '</span>' : '')
-      + (it.isVat ? '<span style="font-size:8.5px;background:#fff0d0;color:#9a6000;padding:1px 6px;border-radius:6px;margin-left:4px;">부가세별도</span>' : '')
-      + '</div>'
-      + '<div style="text-align:right;">'
-      + '<span style="' + ps + 'color:' + (it.isBest ? '#c06000' : '#8c1a32') + ';">' + it.price.toLocaleString() + '원</span>'
-      + (it.isVat ? '<div style="font-size:9px;color:#b08000;">+VAT ' + it.vatAmt.toLocaleString() + '원</div>' : '')
+      + (it.vatAmt ? '<div style="font-size:9px;color:#b08000;">+VAT ' + it.vatAmt.toLocaleString() + '원</div>' : '')
       + '</div></div>';
   }
 
@@ -1397,7 +1058,7 @@ function getPatientContent(info, items, sigData) {
     + '<div style="background:linear-gradient(135deg,#8c1a32,#b03050);border-radius:12px;padding:16px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
     + '<div>'
     + '<div style="font-size:10px;letter-spacing:.4em;color:rgba(255,210,220,.75);font-weight:300;margin-bottom:3px;font-family:sans-serif;">빼 빼 한 의 원</div>'
-    + '<div style="font-family:serif;font-size:20px;font-weight:900;color:#fff;">1회 체험 이벤트 · 상담 확인서</div>'
+    + '<div style="font-family:serif;font-size:20px;font-weight:900;color:#fff;">' + progTitle() + ' · 상담 확인서</div>'
     + '</div>'
     + '<div style="text-align:right;">'
     + '<div style="font-size:10px;color:rgba(255,210,220,.7);margin-bottom:3px;font-family:sans-serif;">' + info.date + '</div>'
@@ -1405,19 +1066,12 @@ function getPatientContent(info, items, sigData) {
     + '<div style="font-family:serif;font-size:18px;font-weight:700;color:#fff;">' + info.name + ' 님</div>'
     + '</div></div>'
 
-    + (trialItems.length ? '<div style="margin-bottom:12px;">'
-      + '<div style="background:#8c1a32;color:#fff;padding:7px 14px;border-radius:8px 8px 0 0;font-size:11px;font-weight:700;letter-spacing:.12em;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">1 회 &nbsp; 체 험 가</div>'
-      + '<div style="border:1px solid #f0d0d8;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">'
-      + trialRows
-      + '<div style="display:flex;justify-content:flex-end;padding:8px 14px;background:#fff5f7;font-size:12px;font-weight:600;color:#8c1a32;font-family:sans-serif;">소계 &nbsp;<span style="font-family:serif;font-size:15px;font-weight:700;">' + trialTotal.toLocaleString() + '원</span></div>'
-      + '</div></div>' : '')
-
-    + (pkgItems.length ? '<div style="margin-bottom:12px;">'
-      + '<div style="background:#4a3050;color:#fff;padding:7px 14px;border-radius:8px 8px 0 0;font-size:11px;font-weight:700;letter-spacing:.12em;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">패 키 지 &nbsp; 프 로 그 램</div>'
-      + '<div style="border:1px solid #d8c8e0;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">'
-      + pkgRows
-      + '<div style="display:flex;justify-content:flex-end;padding:8px 14px;background:#f8f4fc;font-size:12px;font-weight:600;color:#4a3050;font-family:sans-serif;">소계 &nbsp;<span style="font-family:serif;font-size:15px;font-weight:700;">' + pkgTotal.toLocaleString() + '원</span></div>'
-      + '</div></div>' : '')
+    + '<div style="margin-bottom:12px;">'
+    + '<div style="background:#8c1a32;color:#fff;padding:7px 14px;border-radius:8px 8px 0 0;font-size:11px;font-weight:700;letter-spacing:.12em;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">선택 프로그램</div>'
+    + '<div style="border:1px solid #f0d0d8;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">'
+    + rows
+    + '<div style="display:flex;justify-content:flex-end;padding:8px 14px;background:#fff5f7;font-size:12px;font-weight:600;color:#8c1a32;font-family:sans-serif;">소계 &nbsp;<span style="font-family:serif;font-size:15px;font-weight:700;">' + t.sum.toLocaleString() + '원</span></div>'
+    + '</div></div>'
 
     + '<div style="border:1.5px solid #e0b0c0;border-radius:10px;padding:12px 18px;margin-bottom:14px;background:#fff8f9;">'
     + vatRow
@@ -1427,9 +1081,8 @@ function getPatientContent(info, items, sigData) {
     + '</div></div>'
 
     + '<div style="background:#fff8f9;border:1px solid #f0d0d8;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:10.5px;color:#9a5060;line-height:1.9;font-family:sans-serif;">'
-    + '<div>✦ 체험 프로그램은 부가세 포함. 패키지 프로그램은 부가세 별도 가격입니다.</div>'
-    + '<div>✦ 1회 체험 프로그램은 동일 시술에 한하여 1회만 적용됩니다.</div>'
-    + '<div>✦ 패키지 시술권은 구매일로부터 1년 이내 사용을 권장합니다.</div>'
+    + '<div>✦ 할인 프로그램은 부가세 별도 가격입니다.</div>'
+    + '<div>✦ 시술권은 구매일로부터 1년 이내 사용을 권장합니다.</div>'
     + '<div>✦ 일반침 또는 특수침 치료시 본인부담금이 별도 발생합니다.</div>'
     + '<div>✦ 메조건 사용시 팁비용 회당 만원 별도</div>'
     + '<div>✦ 예약 및 문의 02-2038-2114</div>'
@@ -1454,21 +1107,15 @@ function getPatientContent(info, items, sigData) {
 
 /* ── 원내용 인쇄 내용 생성 ── */
 function getFullContent(info, allSecs, checkedItems, sigData) {
-  var trialTotal = 0, pkgTotal = 0, vatTotal = 0;
-  for (var i = 0; i < checkedItems.length; i++) {
-    if (checkedItems[i].kind === 'trial') trialTotal += checkedItems[i].price;
-    else pkgTotal += checkedItems[i].price;
-    vatTotal += checkedItems[i].vatAmt;
-  }
-  var grandTotal = trialTotal + pkgTotal + vatTotal;
+  var t = getTotals(checkedItems);
 
   var secHTML = '';
   for (var i = 0; i < allSecs.length; i++) {
     var sec = allSecs[i];
-    var trialRows = '';
+    var rows = '';
     for (var j = 0; j < sec.items.length; j++) {
       var it = sec.items[j];
-      trialRows += '<tr style="background:' + (it.checked ? sec.bgLight : '#fff') + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
+      rows += '<tr style="background:' + (it.checked ? sec.bgLight : '#fff') + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
         + '<td style="padding:5px 10px;border-bottom:1px solid #f0e8ec;">'
         + '<span style="display:inline-block;width:14px;height:14px;border:1.5px solid ' + sec.color + ';border-radius:4px;background:' + (it.checked ? sec.color : 'transparent') + ';margin-right:7px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></span>'
         + '<span style="font-size:12px;font-weight:' + (it.checked ? '700' : '400') + ';color:' + (it.checked ? sec.color : '#777') + ';font-family:sans-serif;">' + it.name + '</span>'
@@ -1476,30 +1123,9 @@ function getFullContent(info, allSecs, checkedItems, sigData) {
         + '<td style="padding:5px 10px;text-align:center;font-size:12px;font-weight:' + (it.checked ? '700' : '400') + ';color:' + (it.checked ? sec.color : '#aaa') + ';font-family:sans-serif;border-bottom:1px solid #f0e8ec;">' + it.price.toLocaleString() + '원</td>'
         + '</tr>';
     }
-    var pkgRows = '';
-    for (var j = 0; j < sec.pkgs.length; j++) {
-      var it = sec.pkgs[j];
-      pkgRows += '<tr style="background:' + (it.checked ? (it.isBest ? '#fff8e8' : sec.pkgBg) : '#fff') + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
-        + '<td style="padding:5px 10px;border-bottom:1px solid #f0e8ec;">'
-        + '<span style="display:inline-block;width:14px;height:14px;border:1.5px solid ' + sec.color + ';border-radius:4px;background:' + (it.checked ? sec.color : 'transparent') + ';margin-right:7px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></span>'
-        + '<span style="font-size:12px;font-weight:' + (it.checked ? '700' : '400') + ';color:' + (it.checked ? (it.isBest ? '#7a4500' : sec.color) : '#777') + ';font-family:sans-serif;">' + it.name + '</span>'
-        + (it.isBest && it.checked ? '<span style="font-size:8px;background:#e8a000;color:#fff;padding:1px 5px;border-radius:6px;margin-left:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">⭐강추</span>' : '')
-        + (it.tag ? '<span style="font-size:8px;background:#f0e0e8;color:#8c1a32;padding:1px 5px;border-radius:6px;margin-left:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' + it.tag + '</span>' : '')
-        + '</td>'
-        + '<td style="padding:5px 10px;text-align:center;font-size:12px;font-weight:' + (it.checked ? '700' : '400') + ';color:' + (it.checked ? (it.isBest ? '#c06000' : sec.color) : '#bbb') + ';font-family:sans-serif;border-bottom:1px solid #f0e8ec;">' + it.price.toLocaleString() + '원</td>'
-        + '</tr>';
-    }
     secHTML += '<div style="margin-bottom:10px;border:1px solid ' + sec.color + '40;border-radius:10px;overflow:hidden;">'
       + '<div style="background:' + sec.color + ';color:#fff;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.14em;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' + sec.title + '</div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;">'
-      + '<div style="border-right:1px solid ' + sec.color + '30;">'
-      + '<div style="background:' + sec.color + 'cc;color:#fff;padding:4px 10px;font-size:9px;font-weight:600;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">1회 체험가</div>'
-      + '<table style="width:100%;border-collapse:collapse;">' + trialRows + '</table>'
-      + '</div>'
-      + '<div>'
-      + '<div style="background:' + sec.color + 'cc;color:#fff;padding:4px 10px;font-size:9px;font-weight:600;font-family:sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;">패키지 프로그램</div>'
-      + '<table style="width:100%;border-collapse:collapse;">' + pkgRows + '</table>'
-      + '</div></div></div>';
+      + '<table style="width:100%;border-collapse:collapse;">' + rows + '</table></div>';
   }
 
   var titleDate = info.date.replace(/\./g, '').replace(/-/g, '');
@@ -1509,18 +1135,17 @@ function getFullContent(info, allSecs, checkedItems, sigData) {
     + '<div style="background:linear-gradient(135deg,#8c1a32,#b03050);border-radius:10px;padding:12px 18px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact;">'
     + '<div>'
     + '<div style="font-size:9px;letter-spacing:.4em;color:rgba(255,210,220,.7);font-weight:300;font-family:sans-serif;">빼 빼 한 의 원</div>'
-    + '<div style="font-family:serif;font-size:16px;font-weight:900;color:#fff;">원내 공유용 · 상담 기록</div>'
+    + '<div style="font-family:serif;font-size:16px;font-weight:900;color:#fff;">' + progTitle() + ' · 원내 공유용</div>'
     + '</div>'
     + '<div style="text-align:right;color:#fff;">'
     + '<div style="font-size:10px;opacity:.75;font-family:sans-serif;">' + info.date + (info.chart ? ' · 차트 ' + info.chart : '') + '</div>'
     + '<div style="font-family:serif;font-size:16px;font-weight:700;">' + info.name + ' 님</div>'
-    + '<div style="font-size:10px;opacity:.75;margin-top:2px;font-family:sans-serif;">선택 합계: ' + grandTotal.toLocaleString() + '원 (체험 ' + trialTotal.toLocaleString() + ' + 패키지 ' + pkgTotal.toLocaleString() + (vatTotal > 0 ? ' + 부가세 ' + vatTotal.toLocaleString() : '') + ')</div>'
+    + '<div style="font-size:10px;opacity:.75;margin-top:2px;font-family:sans-serif;">선택 합계: ' + t.total.toLocaleString() + '원 (프로그램 ' + t.sum.toLocaleString() + ' + 부가세 ' + t.vat.toLocaleString() + ')</div>'
     + '</div></div>'
     + secHTML
     + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">'
     + '<div style="background:#fff8f9;border:1px solid #f0d0d8;border-radius:8px;padding:8px 12px;font-size:9.5px;color:#9a5060;line-height:1.7;font-family:sans-serif;">'
-    + '<div>✦ 체험 부가세 포함 / 패키지 부가세 별도</div>'
-    + '<div>✦ 1회 체험에 한하여 적용됩니다</div>'
+    + '<div>✦ 할인 프로그램은 부가세 별도</div>'
     + '<div>✦ 일반침 또는 특수침 치료시 본인부담금이 별도 발생합니다</div>'
     + '<div>✦ 메조건 사용시 팁비용 회당 만원 별도</div>'
     + '</div>'
@@ -1546,7 +1171,7 @@ function doPrint(type) {
 
   var info = getPatientInfo();
   var checkedItems = getCheckedItems();
-  var fileName = '(체)' + info.name + '_' + info.date.replace(/\./g, '') + '_' + (type === 'patient' ? '환자용' : '원내용');
+  var fileName = '(할)' + info.name + '_' + info.date.replace(/\./g, '') + '_' + (type === 'patient' ? '환자용' : '원내용');
   var currentSig = sigSavedData || null;
 
   var content;
@@ -1578,47 +1203,6 @@ function doPrint(type) {
   }, 600);
 }
 
-/* ── 저장된 상태 복원 (페이지 로드 시) ── */
-function restoreSavedState() {
-  try {
-    var saved = localStorage.getItem('bbaebbae_print_state');
-    if (!saved) return;
-    
-    var state = JSON.parse(saved);
-    
-    // 환자 정보 복원
-    if (state.chart) document.getElementById('inp-chart').value = state.chart;
-    if (state.name) document.getElementById('inp-name').value = state.name;
-    if (state.date) document.getElementById('inp-date').value = state.date;
-    
-    // 선택 항목 복원
-    if (state.checkedItems && state.checkedItems.length > 0) {
-      for (var ci = 0; ci < state.checkedItems.length; ci++) {
-        var el = document.querySelector('[data-id="' + state.checkedItems[ci] + '"]');
-        if (el) el.classList.add('checked');
-      }
-    }
-    
-    // 서명 복원
-    if (state.signature) {
-      sigSavedData = state.signature;
-      try {
-        var ctx = sigCanvas.getContext('2d');
-        var img = new Image();
-        img.onload = function() {
-          ctx.drawImage(img, 0, 0);
-        };
-        img.src = state.signature;
-      } catch(e) {}
-    }
-    
-    // 요약 업데이트
-    updateSummary();
-  } catch(e) {
-    console.error('상태 복원 오류:', e);
-  }
-}
-
 function closePrintGuide() {}
 function executePrint() {}
 function cancelPrint() {
@@ -1628,32 +1212,9 @@ function cancelPrint() {
 function goConsent(){
   var info = getPatientInfo();
   if(!info.name || info.name==='(미입력)'){ showToast('환자 이름을 먼저 입력해주세요'); return; }
-  var els = document.querySelectorAll('.item.checked, .pkg-item.checked');
-  var items = []; var seen = {};
-  for(var i=0;i<els.length;i++){
-    var nmEl = els[i].querySelector('.item-name') || els[i].querySelector('.pkg-name');
-    if(!nmEl) continue;
-    var discEl = nmEl.querySelector('.item-disc');
-    var badgeEls = nmEl.querySelectorAll('.pkg-discount-badge');
-    var baseName = discEl ? nmEl.firstChild.textContent.trim()
-                  : (badgeEls.length ? (nmEl.childNodes[0]?nmEl.childNodes[0].textContent.trim():nmEl.textContent.trim())
-                  : nmEl.textContent.trim());
-    if(!baseName || seen[baseName]) continue;
-    seen[baseName] = 1;
-    var item = {label: baseName};
-    if(discEl){
-      var defBg='#fff0d0',defCol='#9a6000';
-      item.badge = discEl.textContent; item.badgeBg = defBg; item.badgeCol = defCol;
-    } else if(badgeEls.length){
-      var defBg2='#fce8ed',defCol2='#8c1a32';
-      var bArr=[];
-      for(var b=0;b<badgeEls.length;b++) bArr.push({text:badgeEls[b].textContent,bg:defBg2,col:defCol2});
-      item.badges = bArr;
-    }
-    var itemPrice = parseInt(els[i].getAttribute('data-price'))||0;
-    var itemVat = els[i].getAttribute('data-vat')==='true' ? Math.round(itemPrice*0.1) : 0;
-    item.price = itemPrice; item.vatAmt = itemVat;
-    items.push(item);
+  var checked = getCheckedItems(), items = [];
+  for(var i=0;i<checked.length;i++){
+    items.push({label:checked[i].name, badge:checked[i].tag, badgeBg:'#fce8ed', badgeCol:'#8c1a32', price:checked[i].price, vatAmt:checked[i].vatAmt});
   }
   var totalPrice = items.reduce(function(s,it){return s+(it.price||0)+(it.vatAmt||0);},0);
   var data = { chart:info.chart, name:info.name, date:info.date.replace(/\./g,'-'), items:items, totalPrice:totalPrice, source:'event' };
